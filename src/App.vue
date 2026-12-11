@@ -43,7 +43,7 @@
     severity="info"
     text
     rounded
-    icon="pi pi-angle-double-left"
+    icon="oi oi-angle-double-left"
     aria-label="Open sidebar"
     class="overflow-visible sidebar-button"
     @click="sidebarService?.openSidebar"
@@ -67,7 +67,7 @@
         </p>
         <div class="flex mb-4 flex-column lg:flex-row">
           <IconField class="w-full">
-            <InputIcon class="pi pi-file-import" />
+            <InputIcon class="oi oi-file-import" />
             <InputText
               autofocus
               v-model="inputGroupName"
@@ -81,7 +81,7 @@
         <Button
           type="submit"
           class="confirm-button"
-          icon="pi pi-check"
+          icon="oi oi-check"
           :label="GroupLabels.indexOf(inputGroupName) > -1 ? 'Replace' : 'Import'"
           :severity="GroupLabels.indexOf(inputGroupName) > -1 ? 'danger' : 'success'"
           @click="inputGroup"

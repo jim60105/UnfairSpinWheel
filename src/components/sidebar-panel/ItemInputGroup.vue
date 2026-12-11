@@ -1,7 +1,7 @@
 <template>
   <InputGroup>
     <Button
-      icon="pi pi-trash"
+      icon="oi oi-trash"
       severity="danger"
       outlined
       aria-label="Remove"
@@ -34,8 +34,8 @@
       }"
       :min="1"
     >
-      <template #incrementicon><i class="pi pi-plus"></i></template>
-      <template #decrementicon><i class="pi pi-minus"></i></template>
+      <template #incrementicon><i class="oi oi-plus"></i></template>
+      <template #decrementicon><i class="oi oi-minus"></i></template>
     </InputNumber>
   </InputGroup>
 </template>

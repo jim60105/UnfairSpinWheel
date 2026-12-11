@@ -7,14 +7,14 @@
       {{ dialogRef?.data.item.label }}
     </div>
 
-    <div v-for="i in 20" :key="i" class="blob pi pi-star-fill" :class="'blob-' + i"></div>
+    <div v-for="i in 20" :key="i" class="blob oi oi-star-fill" :class="'blob-' + i"></div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { inject, onMounted, ref, type Ref } from 'vue';
 import { CongratulationSound } from '@/services/SettingService';
-import type { DynamicDialogInstance } from 'primevue/dynamicdialogoptions';
+import type { DynamicDialogInstance } from 'openvue/dynamicdialogoptions';
 
 const dialogRef = inject<DynamicDialogInstance>('dialogRef') as unknown as
   Ref<DynamicDialogInstance> | undefined;

@@ -1,33 +1,23 @@
 <template>
   <!--
-    v5 splits the old overlay Sidebar in two: `Sidebar` is now a layout element that
-    paints no mask of its own. The mask and the click-outside-to-dismiss behaviour live
-    in `SidebarBackdrop`, which reaches both through the `SidebarLayout` it is nested in,
-    and finds this sidebar there only because the sidebar carries an `id` to register
-    under.
+    The panel fills the Drawer through its `container` slot: the heading and its close
+    button are laid out by hand, as they were before, rather than in the Drawer's own
+    header. Escape is handled below instead of by the Drawer, which would also close the
+    panel on the keystroke that cancels an IME composition.
   -->
-  <SidebarLayout>
-    <SidebarBackdrop />
-    <Sidebar
-      id="customize"
-      v-model:open="VisibleSidebar"
-      side="right"
-      overlay
-      collapsible="offcanvas"
-      width="500px"
-      :pt="{
-        root: {
-          style: { maxWidth: '100vw' }
-        },
-        header: {
-          class: 'justify-content-between pb-0'
-        }
-      }"
-    >
+  <Drawer
+    v-model:visible="VisibleSidebar"
+    position="right"
+    :close-on-escape="false"
+    :pt="{
+      root: { class: 'customize-drawer' }
+    }"
+  >
+    <template #container>
       <h2 class="flex mb-2 flex-row align-items-center justify-content-between">
-        <span><i class="pi pi-palette"></i> Customize</span>
+        <span><i class="oi oi-palette"></i> Customize</span>
         <Button
-          icon="pi pi-times"
+          icon="oi oi-times"
           severity="secondary"
           rounded
           text
@@ -49,7 +39,7 @@
               <label for="dd-group" class="block mb-2">Select a Group</label>
               <InputGroup>
                 <Button
-                  icon="pi pi-trash"
+                  icon="oi oi-trash"
                   severity="danger"
                   outlined
                   aria-label="Remove group"
@@ -63,14 +53,14 @@
                   @update:model-value="itemService.changeGroupLabel"
                 />
                 <Button
-                  icon="pi pi-pencil"
+                  icon="oi oi-pencil"
                   severity="info"
                   outlined
                   aria-label="Rename group"
                   @click="showRenameGroupDialog = true"
                 />
                 <Button
-                  icon="pi pi-plus"
+                  icon="oi oi-plus"
                   severity="success"
                   outlined
                   aria-label="Add group"
@@ -86,8 +76,8 @@
                 class="w-full border-round"
                 onLabel="Save"
                 offLabel="Bulk Edit"
-                onIcon="pi pi-check"
-                offIcon="pi pi-pencil"
+                onIcon="oi oi-check"
+                offIcon="oi oi-pencil"
               />
             </InputGroup>
             <template v-if="!bulkEditMode">
@@ -108,7 +98,7 @@
                 <Button
                   ref="addButton"
                   class="w-full"
-                  icon="pi pi-plus"
+                  icon="oi oi-plus"
                   severity="success"
                   outlined
                   aria-label="Add item"
@@ -230,7 +220,7 @@
             <p class="min-w-min text-color-secondary">Change the name, change your luck.</p>
             <div class="flex mb-4 flex-column lg:flex-row">
               <IconField class="w-full">
-                <InputIcon class="pi pi-pencil" />
+                <InputIcon class="oi oi-pencil" />
                 <InputText
                   autofocus
                   v-model="renameGroupName"
@@ -244,7 +234,7 @@
             <Button
               type="submit"
               class="confirm-button"
-              icon="pi pi-check"
+              icon="oi oi-check"
               label="Ok"
               severity="success"
               @click="renameGroup"
@@ -259,7 +249,7 @@
             <p class="min-w-min text-color-secondary">What should we name this new spinner?</p>
             <div class="flex mb-4 flex-column lg:flex-row">
               <IconField class="w-full">
-                <InputIcon class="pi pi-plus" />
+                <InputIcon class="oi oi-plus" />
                 <InputText
                   autofocus
                   v-model="addGroupName"
@@ -273,7 +263,7 @@
             <Button
               type="submit"
               class="confirm-button"
-              icon="pi pi-check"
+              icon="oi oi-check"
               label="Ok"
               severity="success"
               @click="addGroup"
@@ -281,15 +271,15 @@
           </form>
         </template>
       </Dialog>
-    </Sidebar>
-  </SidebarLayout>
+    </template>
+  </Drawer>
 </template>
 
 <script setup lang="ts">
 import { inject, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
-import type { FileUploadUploaderEvent } from 'primevue/fileupload';
-import { useConfirm } from 'primevue/useconfirm';
-import { useToast } from 'primevue/usetoast';
+import type { FileUploadUploaderEvent } from 'openvue/fileupload';
+import { useConfirm } from 'openvue/useconfirm';
+import { useToast } from 'openvue/usetoast';
 import { ItemService, GroupLabel, GroupLabels, Items } from '@/services/ItemService';
 import { VisibleSidebar } from '@/services/SidebarService';
 import {
@@ -313,9 +303,8 @@ const bulkEditMode = ref(false);
 const textArea = ref('');
 const activeTab = ref<'items' | 'settings'>('items');
 
-// v3's Sidebar closed itself on Escape. v5's Sidebar handles no keyboard at all and
-// SidebarLayout adds none, so the listener lives here; it is bound only while the panel
-// is open, the way Drawer does it.
+// Drawer's own Escape handling is turned off (see the template), so the listener lives
+// here; it is bound only while the panel is open, the way Drawer does it.
 //
 // The `isComposing` guard is for IME input: Escape cancels a composition in progress,
 // and that keystroke must not also close the panel being typed into.
@@ -351,7 +340,7 @@ const removeGroup = ($event: Event) => {
     confirm.require({
       target: $event.target || undefined,
       message: 'Are you sure you want to delete this group?',
-      icon: 'pi pi-exclamation-triangle text-yellow-400',
+      icon: 'oi oi-exclamation-triangle text-yellow-400',
       accept: async () => {
         await itemService.removeGroup(GroupLabel.value!);
       }
@@ -407,7 +396,7 @@ const toggleBulkEditMode = async ($event: Event) => {
     confirm.require({
       target: $event.target || undefined,
       message: 'The item weights will be LOST if you perform bulk edits in fair mode!',
-      icon: 'pi pi-exclamation-triangle text-yellow-400',
+      icon: 'oi oi-exclamation-triangle text-yellow-400',
       defaultFocus: 'reject',
       accept: async () => {
         bulkEditMode.value = true;

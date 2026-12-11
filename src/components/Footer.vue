@@ -2,7 +2,7 @@
 <template>
   <footer class="fixed bottom-0 left-0 m-2 mb-1 overflow-hidden w-full white-space-nowrap">
     <a :href="url" target="_blank" rel="noopener"
-      >{{ version }}<i class="pi pi-github vertical-align-middle m-2"></i>AGPL-3.0 Licensed</a
+      >{{ version }}<i class="oi oi-github vertical-align-middle m-2"></i>AGPL-3.0 Licensed</a
     >
     /
     <a :href="privacyUrl" target="_blank" rel="noopener">Privacy Policy</a>

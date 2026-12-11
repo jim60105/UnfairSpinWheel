@@ -17,53 +17,51 @@ if (
 
 import { createApp } from 'vue';
 import App from '@/App.vue';
-import PrimeVue, { type PrimeVueConfiguration } from 'primevue/config';
-import { useTheme } from '@primeuix/themes';
+import PrimeVue, { type PrimeVueConfiguration } from 'openvue/config';
+import { useTheme } from '@openvue/themes';
 import bootstrap4DarkBlue from '@/assets/theme/bootstrap4-dark-blue';
 import PouchDBFind from 'pouchdb-find';
 import PouchDB from 'pouchdb-browser';
 
-import InputText from 'primevue/inputtext';
-import InputGroup from 'primevue/inputgroup';
-import IconField from 'primevue/iconfield';
-import InputIcon from 'primevue/inputicon';
-import InputNumber from 'primevue/inputnumber';
-import Button from 'primevue/button';
-import Select from 'primevue/select';
-import ConfirmPopup from 'primevue/confirmpopup';
-import ConfirmationService from 'primevue/confirmationservice';
-import Divider from 'primevue/divider';
-import Tooltip from 'primevue/tooltip';
-import Sidebar from 'primevue/sidebar';
-import SidebarLayout from 'primevue/sidebarlayout';
-import SidebarBackdrop from 'primevue/sidebarbackdrop';
-import ScrollPanel from 'primevue/scrollpanel';
-import Tabs from 'primevue/tabs';
-import Tab from 'primevue/tab';
-import TabPanels from 'primevue/tabpanels';
-import TabPanel from 'primevue/tabpanel';
-import TabList from 'primevue/tablist';
-import Slider from 'primevue/slider';
-import Dialog from 'primevue/dialog';
-import DynamicDialog from 'primevue/dynamicdialog';
-import DialogService from 'primevue/dialogservice';
-import Ripple from 'primevue/ripple';
-import FocusTrap from 'primevue/focustrap';
-import ToggleButton from 'primevue/togglebutton';
-import Textarea from 'primevue/textarea';
-import Toast from 'primevue/toast';
-import ToastService from 'primevue/toastservice';
-import FileUpload from 'primevue/fileupload';
+import InputText from 'openvue/inputtext';
+import InputGroup from 'openvue/inputgroup';
+import IconField from 'openvue/iconfield';
+import InputIcon from 'openvue/inputicon';
+import InputNumber from 'openvue/inputnumber';
+import Button from 'openvue/button';
+import Select from 'openvue/select';
+import ConfirmPopup from 'openvue/confirmpopup';
+import ConfirmationService from 'openvue/confirmationservice';
+import Divider from 'openvue/divider';
+import Tooltip from 'openvue/tooltip';
+import Drawer from 'openvue/drawer';
+import ScrollPanel from 'openvue/scrollpanel';
+import Tabs from 'openvue/tabs';
+import Tab from 'openvue/tab';
+import TabPanels from 'openvue/tabpanels';
+import TabPanel from 'openvue/tabpanel';
+import TabList from 'openvue/tablist';
+import Slider from 'openvue/slider';
+import Dialog from 'openvue/dialog';
+import DynamicDialog from 'openvue/dynamicdialog';
+import DialogService from 'openvue/dialogservice';
+import Ripple from 'openvue/ripple';
+import FocusTrap from 'openvue/focustrap';
+import ToggleButton from 'openvue/togglebutton';
+import Textarea from 'openvue/textarea';
+import Toast from 'openvue/toast';
+import ToastService from 'openvue/toastservice';
+import FileUpload from 'openvue/fileupload';
 
 //theme
-// PrimeVue 4 dropped the precompiled `bootstrap4-dark-blue` stylesheet this app was
+// PrimeVue 4 (which OpenVue forks) dropped the precompiled `bootstrap4-dark-blue` stylesheet this app was
 // designed against, so it is rebuilt as a token preset. See the preset for details.
 useTheme({
   preset: bootstrap4DarkBlue,
   options: { darkModeSelector: '.dark' }
 });
 document.documentElement.classList.add('dark');
-import 'primeicons/primeicons.css';
+import '@openvue/openicons/openicons.css';
 import 'primeflex/primeflex.scss';
 import 'shareon/css';
 import '@/assets/app.scss';
@@ -83,7 +81,7 @@ import { SidebarService } from '@/services/SidebarService';
 import { SettingService } from '@/services/SettingService';
 
 const app = createApp(App);
-const primevueConfig: PrimeVueConfiguration & { license?: string } = {
+const primevueConfig: PrimeVueConfiguration = {
   ripple: true,
   theme: {
     preset: bootstrap4DarkBlue,
@@ -100,8 +98,7 @@ const primevueConfig: PrimeVueConfiguration & { license?: string } = {
   },
   ptOptions: {
     mergeProps: true
-  },
-  ...(import.meta.env.VITE_PRIMEUI_LICENSE ? { license: import.meta.env.VITE_PRIMEUI_LICENSE } : {})
+  }
 };
 app.use(PrimeVue, primevueConfig);
 app.use(ConfirmationService);
@@ -130,9 +127,7 @@ app.component('InputNumber', InputNumber);
 app.component('ConfirmPopup', ConfirmPopup);
 app.component('Select', Select);
 app.component('Divider', Divider);
-app.component('Sidebar', Sidebar);
-app.component('SidebarLayout', SidebarLayout);
-app.component('SidebarBackdrop', SidebarBackdrop);
+app.component('Drawer', Drawer);
 app.component('ScrollPanel', ScrollPanel);
 app.directive('tooltip', Tooltip);
 app.component('Tabs', Tabs);
