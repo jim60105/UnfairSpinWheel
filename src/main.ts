@@ -18,7 +18,7 @@ if (
 import { createApp } from 'vue';
 import App from '@/App.vue';
 import PrimeVue, { type PrimeVueConfiguration } from 'primevue/config';
-import { useTheme } from '@primevue/themes';
+import { useTheme } from '@primeuix/themes';
 import bootstrap4DarkBlue from '@/assets/theme/bootstrap4-dark-blue';
 import PouchDBFind from 'pouchdb-find';
 import PouchDB from 'pouchdb-browser';

@@ -1,5 +1,5 @@
-import aura from '@primevue/themes/aura';
-import { definePreset } from '@primevue/themes';
+import aura from '@primeuix/themes/aura';
+import { definePreset } from '@primeuix/themes';
 
 /**
  * PrimeVue 3 shipped precompiled theme stylesheets under `primevue/resources/themes/`,
