@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import { inject, onMounted, ref, type Ref } from 'vue';
 import { CongratulationSound } from '@/services/SettingService';
-import type { DynamicDialogInstance } from 'primevue/dynamicdialogoptions';
+import type { DynamicDialogInstance } from 'openvue/dynamicdialogoptions';
 
 const dialogRef = inject<DynamicDialogInstance>('dialogRef') as unknown as
   Ref<DynamicDialogInstance> | undefined;

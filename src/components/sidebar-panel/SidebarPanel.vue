@@ -1,29 +1,19 @@
 <template>
   <!--
-    v5 splits the old overlay Sidebar in two: `Sidebar` is now a layout element that
-    paints no mask of its own. The mask and the click-outside-to-dismiss behaviour live
-    in `SidebarBackdrop`, which reaches both through the `SidebarLayout` it is nested in,
-    and finds this sidebar there only because the sidebar carries an `id` to register
-    under.
+    The panel fills the Drawer through its `container` slot: the heading and its close
+    button are laid out by hand, as they were before, rather than in the Drawer's own
+    header. Escape is handled below instead of by the Drawer, which would also close the
+    panel on the keystroke that cancels an IME composition.
   -->
-  <SidebarLayout>
-    <SidebarBackdrop />
-    <Sidebar
-      id="customize"
-      v-model:open="VisibleSidebar"
-      side="right"
-      overlay
-      collapsible="offcanvas"
-      width="500px"
-      :pt="{
-        root: {
-          style: { maxWidth: '100vw' }
-        },
-        header: {
-          class: 'justify-content-between pb-0'
-        }
-      }"
-    >
+  <Drawer
+    v-model:visible="VisibleSidebar"
+    position="right"
+    :close-on-escape="false"
+    :pt="{
+      root: { class: 'customize-drawer' }
+    }"
+  >
+    <template #container>
       <h2 class="flex mb-2 flex-row align-items-center justify-content-between">
         <span><i class="pi pi-palette"></i> Customize</span>
         <Button
@@ -281,15 +271,15 @@
           </form>
         </template>
       </Dialog>
-    </Sidebar>
-  </SidebarLayout>
+    </template>
+  </Drawer>
 </template>
 
 <script setup lang="ts">
 import { inject, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
-import type { FileUploadUploaderEvent } from 'primevue/fileupload';
-import { useConfirm } from 'primevue/useconfirm';
-import { useToast } from 'primevue/usetoast';
+import type { FileUploadUploaderEvent } from 'openvue/fileupload';
+import { useConfirm } from 'openvue/useconfirm';
+import { useToast } from 'openvue/usetoast';
 import { ItemService, GroupLabel, GroupLabels, Items } from '@/services/ItemService';
 import { VisibleSidebar } from '@/services/SidebarService';
 import {
@@ -313,9 +303,8 @@ const bulkEditMode = ref(false);
 const textArea = ref('');
 const activeTab = ref<'items' | 'settings'>('items');
 
-// v3's Sidebar closed itself on Escape. v5's Sidebar handles no keyboard at all and
-// SidebarLayout adds none, so the listener lives here; it is bound only while the panel
-// is open, the way Drawer does it.
+// Drawer's own Escape handling is turned off (see the template), so the listener lives
+// here; it is bound only while the panel is open, the way Drawer does it.
 //
 // The `isComposing` guard is for IME input: Escape cancels a composition in progress,
 // and that keystroke must not also close the panel being typed into.

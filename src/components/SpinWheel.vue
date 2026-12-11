@@ -45,7 +45,7 @@
 import { ref, onMounted, inject, watch } from 'vue';
 import random from 'random';
 import { Wheel, type WheelProps } from 'spin-wheel';
-import { useDialog } from 'primevue/usedialog';
+import { useDialog } from 'openvue/usedialog';
 import { TickSound, LabelLength } from '@/services/SettingService';
 import { GroupLabel, GroupLabels, ItemService, Items } from '@/services/ItemService';
 import CongratulationDialog from '@/components/CongratulationDialog.vue';
