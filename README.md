@@ -178,9 +178,8 @@ You should have received a copy of the GNU Affero General Public License along w
 
 We rely on these awesome open source projects as the foundation for our projects.
 
-- MIT Licensed: vue, OpenVue (openvue, @openvue/themes), PrimeFlex, spin-wheel, random, csv, pako, shareon, events
+- MIT Licensed: vue, OpenVue (openvue, @openvue/themes), OpenIcons, PrimeFlex, spin-wheel, random, csv, pako, shareon, events
 - Apache-2.0 Licensed: PouchDB (pouchdb-browser, pouchdb-find)
-- PrimeUI Community License: PrimeIcons
 
 ### Images
 

@@ -15,9 +15,9 @@
   >
     <template #container>
       <h2 class="flex mb-2 flex-row align-items-center justify-content-between">
-        <span><i class="pi pi-palette"></i> Customize</span>
+        <span><i class="oi oi-palette"></i> Customize</span>
         <Button
-          icon="pi pi-times"
+          icon="oi oi-times"
           severity="secondary"
           rounded
           text
@@ -39,7 +39,7 @@
               <label for="dd-group" class="block mb-2">Select a Group</label>
               <InputGroup>
                 <Button
-                  icon="pi pi-trash"
+                  icon="oi oi-trash"
                   severity="danger"
                   outlined
                   aria-label="Remove group"
@@ -53,14 +53,14 @@
                   @update:model-value="itemService.changeGroupLabel"
                 />
                 <Button
-                  icon="pi pi-pencil"
+                  icon="oi oi-pencil"
                   severity="info"
                   outlined
                   aria-label="Rename group"
                   @click="showRenameGroupDialog = true"
                 />
                 <Button
-                  icon="pi pi-plus"
+                  icon="oi oi-plus"
                   severity="success"
                   outlined
                   aria-label="Add group"
@@ -76,8 +76,8 @@
                 class="w-full border-round"
                 onLabel="Save"
                 offLabel="Bulk Edit"
-                onIcon="pi pi-check"
-                offIcon="pi pi-pencil"
+                onIcon="oi oi-check"
+                offIcon="oi oi-pencil"
               />
             </InputGroup>
             <template v-if="!bulkEditMode">
@@ -98,7 +98,7 @@
                 <Button
                   ref="addButton"
                   class="w-full"
-                  icon="pi pi-plus"
+                  icon="oi oi-plus"
                   severity="success"
                   outlined
                   aria-label="Add item"
@@ -220,7 +220,7 @@
             <p class="min-w-min text-color-secondary">Change the name, change your luck.</p>
             <div class="flex mb-4 flex-column lg:flex-row">
               <IconField class="w-full">
-                <InputIcon class="pi pi-pencil" />
+                <InputIcon class="oi oi-pencil" />
                 <InputText
                   autofocus
                   v-model="renameGroupName"
@@ -234,7 +234,7 @@
             <Button
               type="submit"
               class="confirm-button"
-              icon="pi pi-check"
+              icon="oi oi-check"
               label="Ok"
               severity="success"
               @click="renameGroup"
@@ -249,7 +249,7 @@
             <p class="min-w-min text-color-secondary">What should we name this new spinner?</p>
             <div class="flex mb-4 flex-column lg:flex-row">
               <IconField class="w-full">
-                <InputIcon class="pi pi-plus" />
+                <InputIcon class="oi oi-plus" />
                 <InputText
                   autofocus
                   v-model="addGroupName"
@@ -263,7 +263,7 @@
             <Button
               type="submit"
               class="confirm-button"
-              icon="pi pi-check"
+              icon="oi oi-check"
               label="Ok"
               severity="success"
               @click="addGroup"
@@ -340,7 +340,7 @@ const removeGroup = ($event: Event) => {
     confirm.require({
       target: $event.target || undefined,
       message: 'Are you sure you want to delete this group?',
-      icon: 'pi pi-exclamation-triangle text-yellow-400',
+      icon: 'oi oi-exclamation-triangle text-yellow-400',
       accept: async () => {
         await itemService.removeGroup(GroupLabel.value!);
       }
@@ -396,7 +396,7 @@ const toggleBulkEditMode = async ($event: Event) => {
     confirm.require({
       target: $event.target || undefined,
       message: 'The item weights will be LOST if you perform bulk edits in fair mode!',
-      icon: 'pi pi-exclamation-triangle text-yellow-400',
+      icon: 'oi oi-exclamation-triangle text-yellow-400',
       defaultFocus: 'reject',
       accept: async () => {
         bulkEditMode.value = true;

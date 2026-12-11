@@ -15,6 +15,7 @@
     "type-check": "vue-tsc --noEmit -p tsconfig.app.json --composite false"
   },
   "dependencies": {
+    "@openvue/openicons": "^1.4.0",
     "@openvue/themes": "^1.2.0",
     "csv": "^6.6.4",
     "events": "^3.3.0",
@@ -23,7 +24,6 @@
     "pouchdb-browser": "^9.0.0",
     "pouchdb-find": "^9.0.0",
     "primeflex": "^4.0.0",
-    "primeicons": "^8.1.0",
     "random": "^5.5.1",
     "shareon": "^2.8.1",
     "spin-wheel": "^5.0.2",

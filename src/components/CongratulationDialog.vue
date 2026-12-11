@@ -7,7 +7,7 @@
       {{ dialogRef?.data.item.label }}
     </div>
 
-    <div v-for="i in 20" :key="i" class="blob pi pi-star-fill" :class="'blob-' + i"></div>
+    <div v-for="i in 20" :key="i" class="blob oi oi-star-fill" :class="'blob-' + i"></div>
   </div>
 </template>
 

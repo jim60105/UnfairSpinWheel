@@ -61,7 +61,7 @@ useTheme({
   options: { darkModeSelector: '.dark' }
 });
 document.documentElement.classList.add('dark');
-import 'primeicons/primeicons.css';
+import '@openvue/openicons/openicons.css';
 import 'primeflex/primeflex.scss';
 import 'shareon/css';
 import '@/assets/app.scss';
